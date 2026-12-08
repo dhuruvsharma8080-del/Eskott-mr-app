@@ -1,0 +1,25 @@
+{
+  "name": "Eskott Pharmaceutical MR Presentation",
+  "short_name": "Eskott MR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#e9f7fc",
+  "theme_color": "#0c4774",
+  "description": "Offline doctor-wise pharmaceutical brand presentation app.",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
