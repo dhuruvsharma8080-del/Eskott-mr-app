@@ -1,1 +1,131 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eskott MR Login</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#063b68,#087f9e,#20aaa6);
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+.login-box{
+ width:100%;
+ max-width:390px;
+ background:white;
+ padding:35px 25px;
+ border-radius:22px;
+ text-align:center;
+ box-shadow:0 12px 35px #002b4b55;
+}
+.logo{
+ width:75px;height:75px;
+ margin:auto;
+ background:#e7f5fa;
+ color:#064875;
+ border-radius:20px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:38px;
+ font-weight:bold;
+}
+h1{color:#064875;margin-bottom:5px}
+.sub{color:#66849b;margin-bottom:30px}
+input{
+ width:100%;
+ padding:16px;
+ margin:10px 0;
+ border:1px solid #cbdde8;
+ border-radius:10px;
+ font-size:16px;
+}
+button{
+ width:100%;
+ padding:16px;
+ margin-top:18px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(90deg,#07518a,#159f9e);
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+}
+#message{color:#d22;margin-top:15px}
+.footer{color:#8195a5;font-size:12px;margin-top:25px}
+</style>
+</head>
+
+<body>
+<div class="login-box">
+
+<div class="logo">E</div>
+
+<h1>Eskott Pharmaceutical</h1>
+<p class="sub">MR BRAND PRESENTATION SYSTEM</p>
+
+<input type="email" id="email"
+placeholder="MR Email Address">
+
+<input type="password" id="password"
+placeholder="Password">
+
+<button onclick="login()">LOGIN</button>
+
+<p id="message"></p>
+
+<div class="footer">
+Authorized MR Access Only
+</div>
+
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+// YAHAN APNA FIREBASE CONFIG LAGANA HAI
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_AUTH_DOMAIN",
+ projectId: "YOUR_PROJECT_ID",
+ appId: "YOUR_APP_ID"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const msg=document.getElementById("message");
+
+ if(!email || !password){
+   msg.innerText="Please enter email and password";
+   return;
+ }
+
+ msg.innerText="Logging in...";
+
+ auth.signInWithEmailAndPassword(email,password)
+ .then(()=>{
+   window.location.href="index.html";
+ })
+ .catch((error)=>{
+   msg.innerText="Invalid Email or Password";
+ });
+}
+</script>
+
+</body>
+</html>
+
